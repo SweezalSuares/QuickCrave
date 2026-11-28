@@ -1,0 +1,242 @@
+{
+  "users": [
+    {
+      "id": "stu-1",
+      "name": "Aarav Sharma",
+      "email": "aarav@campus.edu",
+      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
+      "role": "student",
+      "rollNumber": "CS24B1042",
+      "department": "Computer Science",
+      "dietaryPreference": "veg",
+      "upiId": "aarav.sharma@okaxis",
+      "breakWindowIds": [
+        "brk-morning",
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-20T13:50:05.859Z"
+    },
+    {
+      "id": "stu-2",
+      "name": "Diya Nair",
+      "email": "diya@campus.edu",
+      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
+      "role": "student",
+      "rollNumber": "EC24B0819",
+      "department": "Electronics",
+      "dietaryPreference": "all",
+      "upiId": "diya.nair@oksbi",
+      "breakWindowIds": [
+        "brk-lunch",
+        "brk-afternoon"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-20T13:50:05.859Z"
+    },
+    {
+      "id": "stu-3",
+      "name": "Rohan Verma",
+      "email": "rohan@campus.edu",
+      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
+      "role": "student",
+      "rollNumber": "ME23B0411",
+      "department": "Mechanical",
+      "dietaryPreference": "high-protein",
+      "upiId": "rohan.v@okicici",
+      "breakWindowIds": [
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-20T13:50:05.859Z"
+    },
+    {
+      "id": "fac-1",
+      "name": "Dr. Meera Krishnan",
+      "email": "meera.faculty@campus.edu",
+      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
+      "role": "faculty",
+      "rollNumber": "FAC-CSE-08",
+      "department": "Computer Science",
+      "dietaryPreference": "veg",
+      "upiId": "meera.k@okcampus",
+      "breakWindowIds": [
+        "brk-morning",
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-20T13:50:05.859Z"
+    },
+    {
+      "id": "adm-1",
+      "name": "Campus Ops Admin",
+      "email": "admin@campus.edu",
+      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
+      "role": "admin",
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-20T13:50:05.859Z"
+    },
+    {
+      "id": "vnd-u-1795183512095",
+      "name": "Mingos",
+      "email": "mingos@gmail.com",
+      "passwordHash": "$2b$10$6obqIgfE7BRg.PnfOuxhfu56VBiE.WkS7kJPSwu4NakdIQ3tC50sG",
+      "role": "vendor",
+      "vendorId": "vnd-1795183512095",
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-20T14:05:12.218Z"
+    }
+  ],
+  "canteens": [
+    {
+      "id": "cnt-1",
+      "name": "North Block Main Canteen",
+      "building": "Academic Block A",
+      "countersCount": 2,
+      "status": "open"
+    },
+    {
+      "id": "cnt-2",
+      "name": "Engineering Atrium Hub",
+      "building": "Tech Center Ground",
+      "countersCount": 1,
+      "status": "open"
+    }
+  ],
+  "vendors": [
+    {
+      "id": "vnd-1795183512095",
+      "canteenId": "cnt-1",
+      "name": "Mingos",
+      "cuisine": "Snacks,Beverages",
+      "counterCode": "C-01",
+      "capacityPerSlot": 13,
+      "activeStaff": 3,
+      "prepEfficiencyFactor": 1,
+      "rating": 4.8,
+      "status": "open",
+      "avgPrepMins": 5
+    }
+  ],
+  "breakWindows": [
+    {
+      "id": "brk-morning",
+      "label": "Morning Recess Break",
+      "startTime": "10:30",
+      "endTime": "10:50",
+      "expectedStudents": 340,
+      "active": true
+    },
+    {
+      "id": "brk-lunch",
+      "label": "Midday Lunch Rush",
+      "startTime": "12:30",
+      "endTime": "13:30",
+      "expectedStudents": 780,
+      "active": true
+    },
+    {
+      "id": "brk-afternoon",
+      "label": "Afternoon Tea Break",
+      "startTime": "15:30",
+      "endTime": "15:50",
+      "expectedStudents": 290,
+      "active": true
+    },
+    {
+      "id": "brk-evening",
+      "label": "Evening Study Break",
+      "startTime": "17:15",
+      "endTime": "17:45",
+      "expectedStudents": 220,
+      "active": true
+    }
+  ],
+  "pickupSlots": [
+    {
+      "id": "slot-1",
+      "breakWindowId": "brk-morning",
+      "label": "02:10 PM – 02:20 PM",
+      "startIso": "2026-11-20T14:10:00.000Z",
+      "endIso": "2026-11-20T14:20:00.000Z",
+      "maxOrders": 24
+    },
+    {
+      "id": "slot-2",
+      "breakWindowId": "brk-morning",
+      "label": "02:20 PM – 02:30 PM",
+      "startIso": "2026-11-20T14:20:00.000Z",
+      "endIso": "2026-11-20T14:30:00.000Z",
+      "maxOrders": 24
+    },
+    {
+      "id": "slot-3",
+      "breakWindowId": "brk-lunch",
+      "label": "02:30 PM – 02:40 PM",
+      "startIso": "2026-11-20T14:30:00.000Z",
+      "endIso": "2026-11-20T14:40:00.000Z",
+      "maxOrders": 32
+    },
+    {
+      "id": "slot-4",
+      "breakWindowId": "brk-lunch",
+      "label": "02:40 PM – 02:50 PM",
+      "startIso": "2026-11-20T14:40:00.000Z",
+      "endIso": "2026-11-20T14:50:00.000Z",
+      "maxOrders": 32
+    },
+    {
+      "id": "slot-5",
+      "breakWindowId": "brk-lunch",
+      "label": "02:50 PM – 03:00 PM",
+      "startIso": "2026-11-20T14:50:00.000Z",
+      "endIso": "2026-11-20T15:00:00.000Z",
+      "maxOrders": 32
+    },
+    {
+      "id": "slot-6",
+      "breakWindowId": "brk-afternoon",
+      "label": "03:10 PM – 03:20 PM",
+      "startIso": "2026-11-20T15:10:00.000Z",
+      "endIso": "2026-11-20T15:20:00.000Z",
+      "maxOrders": 22
+    },
+    {
+      "id": "slot-7",
+      "breakWindowId": "brk-afternoon",
+      "label": "03:20 PM – 03:30 PM",
+      "startIso": "2026-11-20T15:20:00.000Z",
+      "endIso": "2026-11-20T15:30:00.000Z",
+      "maxOrders": 22
+    },
+    {
+      "id": "slot-8",
+      "breakWindowId": "brk-evening",
+      "label": "03:40 PM – 03:50 PM",
+      "startIso": "2026-11-20T15:40:00.000Z",
+      "endIso": "2026-11-20T15:50:00.000Z",
+      "maxOrders": 20
+    }
+  ],
+  "menuItems": [],
+  "inventory": [],
+  "orders": [],
+  "reviews": [],
+  "notifications": []
+}

@@ -1,0 +1,230 @@
+{
+  "users": [
+    {
+      "id": "stu-1",
+      "name": "Aarav Sharma",
+      "email": "aarav@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "student",
+      "rollNumber": "CS24B1042",
+      "department": "Computer Science",
+      "dietaryPreference": "veg",
+      "upiId": "aarav.sharma@okaxis",
+      "breakWindowIds": [
+        "brk-morning",
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
+      "id": "stu-2",
+      "name": "Diya Nair",
+      "email": "diya@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "student",
+      "rollNumber": "EC24B0819",
+      "department": "Electronics",
+      "dietaryPreference": "all",
+      "upiId": "diya.nair@oksbi",
+      "breakWindowIds": [
+        "brk-lunch",
+        "brk-afternoon"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
+      "id": "stu-3",
+      "name": "Rohan Verma",
+      "email": "rohan@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "student",
+      "rollNumber": "ME23B0411",
+      "department": "Mechanical",
+      "dietaryPreference": "high-protein",
+      "upiId": "rohan.v@okicici",
+      "breakWindowIds": [
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
+      "id": "fac-1",
+      "name": "Dr. Meera Krishnan",
+      "email": "meera.faculty@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "faculty",
+      "rollNumber": "FAC-CSE-08",
+      "department": "Computer Science",
+      "dietaryPreference": "veg",
+      "upiId": "meera.k@okcampus",
+      "breakWindowIds": [
+        "brk-morning",
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
+      "id": "adm-1",
+      "name": "Campus Ops Admin",
+      "email": "admin@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "admin",
+      "dietaryPreference": "all",
+      "breakWindowIds": [],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    }
+  ],
+  "canteens": [
+    {
+      "id": "cnt-1",
+      "name": "North Block Main Canteen",
+      "building": "Academic Block A",
+      "countersCount": 2,
+      "status": "open"
+    },
+    {
+      "id": "cnt-2",
+      "name": "Engineering Atrium Hub",
+      "building": "Tech Center Ground",
+      "countersCount": 1,
+      "status": "open"
+    }
+  ],
+  "vendors": [],
+  "breakWindows": [
+    {
+      "id": "brk-morning",
+      "label": "Morning Recess Break",
+      "startTime": "10:30",
+      "endTime": "10:50",
+      "expectedStudents": 340,
+      "active": true
+    },
+    {
+      "id": "brk-lunch",
+      "label": "Midday Lunch Rush",
+      "startTime": "12:30",
+      "endTime": "13:30",
+      "expectedStudents": 780,
+      "active": true
+    },
+    {
+      "id": "brk-afternoon",
+      "label": "Afternoon Tea Break",
+      "startTime": "15:30",
+      "endTime": "15:50",
+      "expectedStudents": 290,
+      "active": true
+    },
+    {
+      "id": "brk-evening",
+      "label": "Evening Study Break",
+      "startTime": "17:15",
+      "endTime": "17:45",
+      "expectedStudents": 220,
+      "active": true
+    }
+  ],
+  "pickupSlots": [
+    {
+      "id": "slot-1",
+      "breakWindowId": "brk-morning",
+      "label": "11:40 AM – 11:50 AM",
+      "startIso": "2026-11-28T06:10:00.000Z",
+      "endIso": "2026-11-28T06:20:00.000Z",
+      "maxOrders": 24
+    },
+    {
+      "id": "slot-2",
+      "breakWindowId": "brk-morning",
+      "label": "11:50 AM – 12:00 PM",
+      "startIso": "2026-11-28T06:20:00.000Z",
+      "endIso": "2026-11-28T06:30:00.000Z",
+      "maxOrders": 24
+    },
+    {
+      "id": "slot-3",
+      "breakWindowId": "brk-lunch",
+      "label": "12:00 PM – 12:10 PM",
+      "startIso": "2026-11-28T06:30:00.000Z",
+      "endIso": "2026-11-28T06:40:00.000Z",
+      "maxOrders": 32
+    },
+    {
+      "id": "slot-4",
+      "breakWindowId": "brk-lunch",
+      "label": "12:10 PM – 12:20 PM",
+      "startIso": "2026-11-28T06:40:00.000Z",
+      "endIso": "2026-11-28T06:50:00.000Z",
+      "maxOrders": 32
+    },
+    {
+      "id": "slot-5",
+      "breakWindowId": "brk-lunch",
+      "label": "12:20 PM – 12:30 PM",
+      "startIso": "2026-11-28T06:50:00.000Z",
+      "endIso": "2026-11-28T07:00:00.000Z",
+      "maxOrders": 32
+    },
+    {
+      "id": "slot-6",
+      "breakWindowId": "brk-afternoon",
+      "label": "12:40 PM – 12:50 PM",
+      "startIso": "2026-11-28T07:10:00.000Z",
+      "endIso": "2026-11-28T07:20:00.000Z",
+      "maxOrders": 22
+    },
+    {
+      "id": "slot-7",
+      "breakWindowId": "brk-afternoon",
+      "label": "12:50 PM – 01:00 PM",
+      "startIso": "2026-11-28T07:20:00.000Z",
+      "endIso": "2026-11-28T07:30:00.000Z",
+      "maxOrders": 22
+    },
+    {
+      "id": "slot-8",
+      "breakWindowId": "brk-evening",
+      "label": "01:10 PM – 01:20 PM",
+      "startIso": "2026-11-28T07:40:00.000Z",
+      "endIso": "2026-11-28T07:50:00.000Z",
+      "maxOrders": 20
+    }
+  ],
+  "menuItems": [],
+  "inventory": [],
+  "orders": [],
+  "reviews": [],
+  "notifications": [],
+  "economy": {
+    "id": "current",
+    "dateLabel": "2026-11-28",
+    "regimeLabel": "Normal Economy",
+    "adjustmentPct": 0,
+    "multiplier": 1,
+    "note": "Standard daily market baseline pricing across all shops.",
+    "updatedBy": "System",
+    "updatedAt": "2026-11-28T05:51:38.876Z",
+    "history": []
+  }
+}
