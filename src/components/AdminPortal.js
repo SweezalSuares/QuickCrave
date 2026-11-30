@@ -808,9 +808,6 @@ export const AdminPortal = ({
                     <h2 className="text-sm font-bold text-[#14532D] dark:text-emerald-300">
                       Analytics Scope: {selectedShop ? selectedShop.name : 'All Campus Shops Overall'}
                     </h2>
-                    <div className="text-[11px] text-slate-500">
-                      Filter highest orders, dishes &amp; Breakfast / Lunch / Dinner / Beverages metrics by shop
-                    </div>
                   </div>
                 </div>
 
@@ -1187,9 +1184,6 @@ export const AdminPortal = ({
                       <h2 className="text-base font-bold text-[#14532D] dark:text-emerald-300">
                         Update Money Based on Economy of the Current Day
                       </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Saving automatically recalculates food prices across every registered vendor shop from each dish&apos;s base price.
-                      </p>
                     </div>
                   </div>
 
@@ -1343,9 +1337,6 @@ export const AdminPortal = ({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2">
                       Economy Update History
                     </h3>
-                    <p className="text-[11px] text-slate-500 mb-3">
-                      Every daily economy adjustment is logged and synced in real time across student, faculty, and vendor menus.
-                    </p>
                     <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
                       {(!economy?.history || economy.history.length === 0) ? (
                         <div className="text-xs text-slate-400 py-8 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
@@ -1395,9 +1386,6 @@ export const AdminPortal = ({
                     <h3 className="text-sm font-bold text-[#14532D] dark:text-emerald-300">
                       All Shops Food Pricing Matrix ({menuItems.length} Dishes)
                     </h3>
-                    <div className="text-[11px] text-slate-500">
-                      Shows base dish price, active economy price, and live delta across every shop
-                    </div>
                   </div>
                   <span className="font-mono text-xs text-[#0D9488] font-semibold">
                     Preview multiplier: {previewMultiplier}×
@@ -1560,9 +1548,6 @@ export const AdminPortal = ({
                     <h3 className="text-sm font-bold text-[#14532D] dark:text-emerald-300">
                       Register Vendor Shop ({vendors.length})
                     </h3>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Vendors register their shop through Admin. Creates the shop counter and optional vendor login account together.
-                    </p>
                   </div>
 
                   {vendorFormError && (

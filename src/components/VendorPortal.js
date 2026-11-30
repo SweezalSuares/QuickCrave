@@ -18,7 +18,6 @@ import {
   Plus,
   QrCode,
   Search,
-  Sparkles,
   Store,
   Sun,
   Timer,
@@ -99,7 +98,6 @@ export const VendorPortal = ({
   const [inventory, setInventory] = useState([]);
   const [wastage, setWastage] = useState([]);
   const [economy, setEconomy] = useState(null);
-  const [insights, setInsights] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [notifOpen, setNotifOpen] = useState(false);
 
@@ -139,9 +137,8 @@ export const VendorPortal = ({
 
   async function loadDashboard() {
     try {
-      const [dash, ai, ntf] = await Promise.all([
+      const [dash, ntf] = await Promise.all([
         apiFetch('/api/vendor/dashboard'),
-        apiFetch('/api/ai/insights'),
         apiFetch('/api/notifications'),
       ]);
       setVendor(dash.vendor);
@@ -153,7 +150,6 @@ export const VendorPortal = ({
       setInventory(dash.inventory);
       setWastage(dash.wastage);
       if (dash.economy) setEconomy(dash.economy);
-      setInsights(ai);
       setNotifications(ntf.notifications);
     } finally {
       setLoading(false);
@@ -552,7 +548,7 @@ export const VendorPortal = ({
                 No Vendor Shop Assigned
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-                Vendor shops are registered and assigned through the Campus Admin portal. Ask Campus Admin to register your shop or link it to your account.
+                Ask Campus Admin to assign a shop to your account.
               </p>
             </div>
           ) : tab === 'queue' ? (
@@ -1564,20 +1560,6 @@ export const VendorPortal = ({
                 )}
               </div>
 
-              {insights && (
-                <div className="bg-[#DCFCE7]/55 dark:bg-emerald-950/25 border border-[#BBF7D0] dark:border-emerald-900 rounded-2xl p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="w-4 h-4 text-[#15803D]" />
-                    <h2 className="text-sm font-bold text-[#14532D] dark:text-emerald-300">AI Insights</h2>
-                  </div>
-                  <p className="text-xs text-slate-700 dark:text-slate-300 mb-2">{insights.summary}</p>
-                  <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-400 list-disc pl-4">
-                    {insights.recommendations.map((r, i) => (
-                      <li key={i}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           )}
         </main>

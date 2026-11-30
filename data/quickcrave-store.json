@@ -92,6 +92,18 @@
       "totalOrders": 0,
       "active": true,
       "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
+      "id": "vnd-u-1796036109907",
+      "name": "Mingos",
+      "email": "mingos@gmail.com",
+      "passwordHash": "$2b$10$nPzgksAztK5lBONVbEPdvO5uQphdgT16ji1Usx/7ZauULIymRLumu",
+      "role": "vendor",
+      "vendorId": "vnd-1796036109907",
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-30T10:55:09.989Z"
     }
   ],
   "canteens": [
@@ -110,7 +122,21 @@
       "status": "open"
     }
   ],
-  "vendors": [],
+  "vendors": [
+    {
+      "id": "vnd-1796036109907",
+      "canteenId": "cnt-1",
+      "name": "Mingos",
+      "cuisine": "Snacks",
+      "counterCode": "C-01",
+      "capacityPerSlot": 12,
+      "activeStaff": 3,
+      "prepEfficiencyFactor": 1,
+      "rating": 4.8,
+      "status": "open",
+      "avgPrepMins": 5
+    }
+  ],
   "breakWindows": [
     {
       "id": "brk-morning",
@@ -220,11 +246,24 @@
     "id": "current",
     "dateLabel": "2026-11-28",
     "regimeLabel": "Normal Economy",
-    "adjustmentPct": 0,
-    "multiplier": 1,
+    "adjustmentPct": 31,
+    "multiplier": 1.31,
     "note": "Standard daily market baseline pricing across all shops.",
-    "updatedBy": "System",
-    "updatedAt": "2026-11-28T05:51:38.876Z",
-    "history": []
+    "updatedBy": "Campus Ops Admin",
+    "updatedAt": "2026-11-30T10:46:57.946Z",
+    "history": [
+      {
+        "id": "econ-1796035617946",
+        "dateLabel": "2026-11-28",
+        "regimeLabel": "Normal Economy",
+        "adjustmentPct": 31,
+        "multiplier": 1.31,
+        "note": "Standard daily market baseline pricing across all shops.",
+        "updatedBy": "Campus Ops Admin",
+        "updatedAt": "2026-11-30T10:46:57.946Z",
+        "shopsUpdatedCount": 0,
+        "itemsUpdatedCount": 0
+      }
+    ]
   }
 }

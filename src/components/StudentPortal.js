@@ -563,9 +563,6 @@ export const StudentPortal = ({
                       <div className="text-sm font-bold text-slate-900 dark:text-white">
                         {breakWindows[0].label} ({breakWindows[0].startTime} – {breakWindows[0].endTime})
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">
-                        {selectedShopId ? 'Select items to pre-order' : 'Select a vendor shop below to view menu'}
-                      </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -610,7 +607,7 @@ export const StudentPortal = ({
                           No vendor shops registered yet
                         </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
-                          Campus vendor shops are registered through Campus Admin. Once a shop is added, its menu and live wait times will appear here.
+                          Available shops will appear here.
                         </p>
                       </div>
                     ) : (
@@ -1296,9 +1293,6 @@ export const StudentPortal = ({
                   <div className="text-base font-bold text-slate-900 dark:text-white">
                     Personal Order Analytics Ready
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
-                    Place your first campus order to view your favorite food, highest order comparison, and Breakfast, Lunch, Dinner, and Beverages charts.
-                  </p>
                   <button
                     type="button"
                     onClick={() => setTab('menu')}

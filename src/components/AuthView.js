@@ -195,7 +195,7 @@ export const AuthView = ({
               Your break. Your bite. Your time.
             </h2>
             <p className="text-xs text-emerald-100/85 leading-relaxed">
-              Students, Faculty, Vendor Shops &amp; Campus Operations. Vendor shops are registered directly through Campus Admin.
+              Students, faculty, vendors, and campus operations.
             </p>
           </div>
 
@@ -291,10 +291,10 @@ export const AuthView = ({
                 {mode === 'faculty-reg'
                   ? 'Full pre-order, live QR pickup, history & order analytics for faculty.'
                   : mode === 'admin-reg'
-                  ? 'Create an admin account to register vendor shops, set daily economy pricing & manage roles.'
+                  ? 'Manage vendor shops, economy pricing, and campus roles.'
                   : mode === 'student-reg'
-                  ? 'Create your student account for shop pre-ordering & analytics.'
-                  : 'Students, faculty, admin, and admin-registered vendor accounts sign in here.'}
+                  ? 'Create your account to pre-order from campus shops.'
+                  : 'Sign in with your campus account.'}
               </p>
 
               {error && (
