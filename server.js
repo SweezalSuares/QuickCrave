@@ -1326,6 +1326,25 @@ async function startServer() {
     res.json({ user: toPublicUser(user) });
   });
 
+  app.delete('/api/admin/users/:id', requireAuth, requireRole('admin'), async (req, res) => {
+    const db = await getDb();
+    const userIndex = db.users.findIndex(u => u.id === req.params.id);
+    if (userIndex === -1) {
+      res.status(404).json({ error: 'User not found' });
+      return;
+    }
+    if (db.users[userIndex].id === req.auth?.userId) {
+      res.status(400).json({ error: 'Cannot remove the currently signed-in admin' });
+      return;
+    }
+    const removed = db.users.splice(userIndex, 1)[0];
+    db.orders = db.orders.filter(o => o.studentId !== removed.id);
+    db.notifications = db.notifications.filter(n => n.userId !== removed.id);
+    await saveDb(db);
+    broadcastCampusSync();
+    res.json({ removedUserId: removed.id });
+  });
+
   app.get('/api/admin/export', requireAuth, requireRole('admin'), async (req, res) => {
     const db = await getDb();
     const format = String(req.query.format || 'csv');

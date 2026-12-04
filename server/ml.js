@@ -511,6 +511,45 @@ export async function answerAiAssistant(db, role, userId, vendorId, message, his
       fallbackReply =
         'No vendor shops have been added yet. Ask Campus Admin to register vendor shops first.';
     } else {
+      if (
+        (q.includes('best') || q.includes('top') || q.includes('popular') || q.includes('most') || q.includes('selling')) &&
+        q.includes('breakfast')
+      ) {
+        const breakfastItems = availableItems.filter(m => {
+          const category = String(m.category || '').toLowerCase();
+          const name = String(m.name || '').toLowerCase();
+          return category.includes('breakfast') ||
+            name.includes('dosa') ||
+            name.includes('idli') ||
+            name.includes('sandwich') ||
+            name.includes('maggi') ||
+            name.includes('poha') ||
+            name.includes('upma');
+        });
+
+        const sales = new Map();
+        for (const order of db.orders) {
+          if (order.status === 'cancelled' || order.status === 'no_show') continue;
+          for (const item of order.items || []) {
+            if (!breakfastItems.some(m => m.id === item.itemId)) continue;
+            sales.set(item.itemId, (sales.get(item.itemId) || 0) + Number(item.qty || 0));
+          }
+        }
+
+        const ranked = breakfastItems
+          .map(item => ({ ...item, soldQty: sales.get(item.id) || 0 }))
+          .sort((a, b) => b.soldQty - a.soldQty || a.price - b.price);
+
+        if (ranked.length > 0) {
+          const top = ranked[0];
+          const vendorName = db.vendors.find(v => v.id === top.vendorId)?.name || 'campus shop';
+          const salesText = top.soldQty > 0 ? `${top.soldQty} sold` : 'currently most popular';
+          fallbackReply = `The best-selling breakfast is ${top.name} (${salesText}) at ${vendorName}, priced at ₹${top.price}.`;
+        } else {
+          fallbackReply = 'No breakfast dishes are currently available, so there is no best-selling breakfast to recommend.';
+        }
+      } else
+      {
       const cheapMatch = q.match(/under\s*₹?\s*(\d+)/) || q.match(/below\s*₹?\s*(\d+)/);
       const maxPrice = cheapMatch ? Number(cheapMatch[1]) : q.includes('cheap') || q.includes('budget') ? 100 : null;
 
@@ -566,6 +605,7 @@ export async function answerAiAssistant(db, role, userId, vendorId, message, his
           : `${db.vendors.length} campus shop(s) registered. Pre-order once dishes are added to menus.`;
       }
     }
+  }
   } else if (role === 'vendor') {
     const vOrders = db.orders.filter(o => o.vendorId === vendorId);
     const pendingCount = vOrders.filter(o => ['scheduled', 'queued', 'preparing', 'ready'].includes(o.status)).length;

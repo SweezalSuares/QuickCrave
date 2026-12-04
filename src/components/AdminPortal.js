@@ -385,6 +385,12 @@ export const AdminPortal = ({
     await loadAdmin();
   }
 
+  async function deleteUser(u) {
+    if (!window.confirm(`Remove ${u.name} permanently?`)) return;
+    await apiFetch(`/api/admin/users/${u.id}`, { method: 'DELETE' });
+    await loadAdmin();
+  }
+
   async function updateUserRole(u, nextRole, nextVendorId) {
     setUpdatingUserId(u.id);
     try {
@@ -772,33 +778,6 @@ export const AdminPortal = ({
                 </div>
               </div>
 
-              {/* Daily Economy Quick Status Banner in Overview */}
-              <div className="bg-[#FEF3C7]/60 dark:bg-amber-950/30 border border-[#FDE68A] dark:border-amber-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#D97706] text-white flex items-center justify-center shrink-0">
-                    <Coins className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#92400E] dark:text-amber-200 flex flex-wrap items-center gap-2">
-                      <span>Daily Economy Index: {economy?.regimeLabel || 'Normal Economy'}</span>
-                      <span className="font-mono text-xs px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900 text-[#B45309] dark:text-amber-300 border border-[#FDE68A]">
-                        {economy && economy.adjustmentPct >= 0 ? `+${economy.adjustmentPct}%` : `${economy?.adjustmentPct ?? 0}%`} ({economy?.multiplier ?? 1}×)
-                      </span>
-                    </div>
-                    <div className="text-xs text-[#92400E]/85 dark:text-amber-300/85 mt-0.5">
-                      Applies automatically across all {vendors.length} vendor shop{vendors.length === 1 ? '' : 's'} ({menuItems.length} food item{menuItems.length === 1 ? '' : 's'}). Date: {economy?.dateLabel || econDate}.
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setTab('economy')}
-                  className="px-4 py-2 rounded-lg bg-[#14532D] hover:bg-[#166534] text-white text-xs font-semibold shrink-0"
-                >
-                  Adjust Daily Economy →
-                </button>
-              </div>
 
               {/* Analytics Scope Selector (Overall Campus vs Particular Shop) */}
               <div className="bg-white dark:bg-slate-900 border border-[#BBF7D0] dark:border-emerald-900 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
@@ -1830,15 +1809,25 @@ export const AdminPortal = ({
                             <td className="py-2.5 pr-4 font-mono tabular-nums">{u.totalOrders}</td>
                             <td className="py-2.5 pr-4 font-mono tabular-nums text-red-600">{u.noShowCount}</td>
                             <td className="py-2.5 text-right">
-                              <button
-                                disabled={isSelf}
-                                onClick={() => toggleUserActive(u)}
-                                className={`px-2.5 py-1 rounded text-[11px] font-semibold disabled:opacity-50 ${
-                                  u.active ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-red-50 text-red-700'
-                                }`}
-                              >
-                                {u.active ? 'Active' : 'Suspended'}
-                              </button>
+                              <div className="inline-flex items-center justify-end gap-1.5">
+                                <button
+                                  disabled={isSelf}
+                                  onClick={() => toggleUserActive(u)}
+                                  className={`px-2.5 py-1 rounded text-[11px] font-semibold disabled:opacity-50 ${
+                                    u.active ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-red-50 text-red-700'
+                                  }`}
+                                >
+                                  {u.active ? 'Active' : 'Suspended'}
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={isSelf}
+                                  onClick={() => deleteUser(u)}
+                                  className="px-2.5 py-1 rounded text-[11px] font-semibold bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50"
+                                >
+                                  Remove
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );

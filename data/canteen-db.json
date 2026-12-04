@@ -21,45 +21,6 @@
       "createdAt": "2026-11-20T13:50:05.859Z"
     },
     {
-      "id": "stu-2",
-      "name": "Diya Nair",
-      "email": "diya@campus.edu",
-      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
-      "role": "student",
-      "rollNumber": "EC24B0819",
-      "department": "Electronics",
-      "dietaryPreference": "all",
-      "upiId": "diya.nair@oksbi",
-      "breakWindowIds": [
-        "brk-lunch",
-        "brk-afternoon"
-      ],
-      "favoriteItemIds": [],
-      "noShowCount": 0,
-      "totalOrders": 0,
-      "active": true,
-      "createdAt": "2026-11-20T13:50:05.859Z"
-    },
-    {
-      "id": "stu-3",
-      "name": "Rohan Verma",
-      "email": "rohan@campus.edu",
-      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
-      "role": "student",
-      "rollNumber": "ME23B0411",
-      "department": "Mechanical",
-      "dietaryPreference": "high-protein",
-      "upiId": "rohan.v@okicici",
-      "breakWindowIds": [
-        "brk-lunch"
-      ],
-      "favoriteItemIds": [],
-      "noShowCount": 0,
-      "totalOrders": 0,
-      "active": true,
-      "createdAt": "2026-11-20T13:50:05.859Z"
-    },
-    {
       "id": "fac-1",
       "name": "Dr. Meera Krishnan",
       "email": "meera.faculty@campus.edu",
