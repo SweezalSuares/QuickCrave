@@ -26,7 +26,7 @@ import {
   recordActualPrepAndAdapt,
 } from './server/ml.js';
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 function resolveJwtSecret() {
   if (process.env.JWT_SECRET && process.env.JWT_SECRET !== 'MY_JWT_SECRET') {
     return process.env.JWT_SECRET;

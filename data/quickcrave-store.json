@@ -16,7 +16,7 @@
       ],
       "favoriteItemIds": [],
       "noShowCount": 0,
-      "totalOrders": 0,
+      "totalOrders": 2,
       "active": true,
       "createdAt": "2026-11-28T05:51:38.876Z"
     },
@@ -134,10 +134,10 @@
       "counterCode": "C-01",
       "capacityPerSlot": 12,
       "activeStaff": 3,
-      "prepEfficiencyFactor": 1,
+      "prepEfficiencyFactor": 0.913,
       "rating": 4.8,
       "status": "open",
-      "avgPrepMins": 5
+      "avgPrepMins": 1
     }
   ],
   "breakWindows": [
@@ -240,11 +240,1185 @@
       "maxOrders": 20
     }
   ],
-  "menuItems": [],
+  "menuItems": [
+    {
+      "id": "mingos-coffee",
+      "vendorId": "vnd-1796036109907",
+      "name": "Coffee",
+      "category": "Hot Beverages",
+      "description": "",
+      "basePrice": 15,
+      "price": 15,
+      "basePrepMinutes": 5,
+      "stock": 29,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-tea",
+      "vendorId": "vnd-1796036109907",
+      "name": "Tea",
+      "category": "Hot Beverages",
+      "description": "",
+      "basePrice": 15,
+      "price": 15,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-lemon-tea",
+      "vendorId": "vnd-1796036109907",
+      "name": "Lemon Tea",
+      "category": "Hot Beverages",
+      "description": "",
+      "basePrice": 35,
+      "price": 35,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-lemon-ice-tea",
+      "vendorId": "vnd-1796036109907",
+      "name": "Lemon Ice Tea",
+      "category": "Cold Beverages",
+      "description": "",
+      "basePrice": 35,
+      "price": 35,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-cold-coffee",
+      "vendorId": "vnd-1796036109907",
+      "name": "Cold Coffee",
+      "category": "Cold Beverages",
+      "description": "",
+      "basePrice": 45,
+      "price": 45,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-idly",
+      "vendorId": "vnd-1796036109907",
+      "name": "Idly (2 PC)",
+      "category": "Breakfast",
+      "description": "",
+      "basePrice": 35,
+      "price": 35,
+      "basePrepMinutes": 5,
+      "stock": 29,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-tatte-idly",
+      "vendorId": "vnd-1796036109907",
+      "name": "Tatte Idly",
+      "category": "Breakfast",
+      "description": "",
+      "basePrice": 25,
+      "price": 25,
+      "basePrepMinutes": 5,
+      "stock": 29,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-medu-vada",
+      "vendorId": "vnd-1796036109907",
+      "name": "Medu Vada (2 PC)",
+      "category": "Breakfast",
+      "description": "",
+      "basePrice": 40,
+      "price": 40,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-veg-pulav",
+      "vendorId": "vnd-1796036109907",
+      "name": "Veg Pulav",
+      "category": "Breakfast",
+      "description": "",
+      "basePrice": 60,
+      "price": 60,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-puri-chole",
+      "vendorId": "vnd-1796036109907",
+      "name": "Puri Chole",
+      "category": "Breakfast",
+      "description": "",
+      "basePrice": 70,
+      "price": 70,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-puri-sagu",
+      "vendorId": "vnd-1796036109907",
+      "name": "Puri Sagu",
+      "category": "Breakfast",
+      "description": "",
+      "basePrice": 60,
+      "price": 60,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-rajma-rice-combo",
+      "vendorId": "vnd-1796036109907",
+      "name": "Rajma Rice Combo",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-rice-combo",
+      "vendorId": "vnd-1796036109907",
+      "name": "Rice Combo",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-chole-rice-combo",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chole Rice Combo",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-chicken-curry-combo",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Curry Combo",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 110,
+      "price": 110,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-veg-fried-rice",
+      "vendorId": "vnd-1796036109907",
+      "name": "Veg Fried Rice",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-veg-noodles",
+      "vendorId": "vnd-1796036109907",
+      "name": "Veg Noodles",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-egg-fried-rice",
+      "vendorId": "vnd-1796036109907",
+      "name": "Egg Fried Rice",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-egg-noodles",
+      "vendorId": "vnd-1796036109907",
+      "name": "Egg Noodles",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-chicken-fried-rice",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Fried Rice",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 110,
+      "price": 110,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-chicken-noodles",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Noodles",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 110,
+      "price": 110,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-veg-chinese-combo",
+      "vendorId": "vnd-1796036109907",
+      "name": "Veg Chinese Combo",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 100,
+      "price": 100,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-non-veg-chinese-combo",
+      "vendorId": "vnd-1796036109907",
+      "name": "Non Veg Chinese Combo",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 130,
+      "price": 130,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-chicken-biryani",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Biryani",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 120,
+      "price": 120,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-chicken-kabab-biryani",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Kabab Biryani",
+      "category": "Lunch",
+      "description": "",
+      "basePrice": 120,
+      "price": 120,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-veg-burger",
+      "vendorId": "vnd-1796036109907",
+      "name": "Veg Burger",
+      "category": "Burgers",
+      "description": "",
+      "basePrice": 50,
+      "price": 50,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-chicken-burger",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Burger",
+      "category": "Burgers",
+      "description": "",
+      "basePrice": 60,
+      "price": 60,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-peri-peri-chicken-burger",
+      "vendorId": "vnd-1796036109907",
+      "name": "Peri Peri Chicken Burger",
+      "category": "Burgers",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-barbeque-chicken-burger",
+      "vendorId": "vnd-1796036109907",
+      "name": "Barbeque Chicken Burger",
+      "category": "Burgers",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-vada-pav",
+      "vendorId": "vnd-1796036109907",
+      "name": "Vada Pav",
+      "category": "Burgers",
+      "description": "",
+      "basePrice": 30,
+      "price": 30,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-paneer-sandwich",
+      "vendorId": "vnd-1796036109907",
+      "name": "Paneer Sandwich",
+      "category": "Sandwiches",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-chicken-sandwich",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Sandwich",
+      "category": "Sandwiches",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-peri-peri-chicken-sandwich",
+      "vendorId": "vnd-1796036109907",
+      "name": "Peri Peri Chicken Sandwich",
+      "category": "Sandwiches",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-barbeque-chicken-sandwich",
+      "vendorId": "vnd-1796036109907",
+      "name": "Barbeque Chicken Sandwich",
+      "category": "Sandwiches",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-paneer-roll",
+      "vendorId": "vnd-1796036109907",
+      "name": "Paneer Roll",
+      "category": "Rolls",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-chicken-roll",
+      "vendorId": "vnd-1796036109907",
+      "name": "Chicken Roll",
+      "category": "Rolls",
+      "description": "",
+      "basePrice": 80,
+      "price": 80,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-peri-peri-chicken-roll",
+      "vendorId": "vnd-1796036109907",
+      "name": "Peri Peri Chicken Roll",
+      "category": "Rolls",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-barbeque-chicken-roll",
+      "vendorId": "vnd-1796036109907",
+      "name": "Barbeque Chicken Roll",
+      "category": "Rolls",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-barbeque-sub",
+      "vendorId": "vnd-1796036109907",
+      "name": "Barbeque Sub",
+      "category": "Rolls",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-peri-peri-sub",
+      "vendorId": "vnd-1796036109907",
+      "name": "Peri Peri Sub",
+      "category": "Rolls",
+      "description": "",
+      "basePrice": 90,
+      "price": 90,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": [
+        {
+          "name": "Style",
+          "options": [
+            {
+              "label": "Classic",
+              "priceDelta": 0
+            },
+            {
+              "label": "With Cheese",
+              "priceDelta": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mingos-samosa",
+      "vendorId": "vnd-1796036109907",
+      "name": "Samosa",
+      "category": "Snacks",
+      "description": "",
+      "basePrice": 15,
+      "price": 15,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-veg-puff",
+      "vendorId": "vnd-1796036109907",
+      "name": "Veg Puff",
+      "category": "Snacks",
+      "description": "",
+      "basePrice": 20,
+      "price": 20,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": true,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    },
+    {
+      "id": "mingos-egg-puff",
+      "vendorId": "vnd-1796036109907",
+      "name": "Egg Puff",
+      "category": "Snacks",
+      "description": "",
+      "basePrice": 20,
+      "price": 20,
+      "basePrepMinutes": 5,
+      "stock": 30,
+      "dailyTarget": 30,
+      "available": true,
+      "isVeg": false,
+      "tags": [],
+      "imageUrl": "",
+      "rating": 4.7,
+      "ratingCount": 1,
+      "customizations": []
+    }
+  ],
   "inventory": [],
-  "orders": [],
+  "orders": [
+    {
+      "id": "ord-1796373376114",
+      "tokenCode": "QC-406",
+      "studentId": "stu-1",
+      "studentName": "Aarav Sharma",
+      "vendorId": "vnd-1796036109907",
+      "vendorName": "Mingos",
+      "canteenId": "cnt-1",
+      "slotId": "slot-1",
+      "slotLabel": "11:40 AM – 11:50 AM",
+      "slotStartIso": "2026-11-28T06:10:00.000Z",
+      "items": [
+        {
+          "itemId": "mingos-idly",
+          "name": "Idly (2 PC)",
+          "qty": 1,
+          "unitPrice": 35,
+          "customizations": [],
+          "basePrepMinutes": 5
+        }
+      ],
+      "subtotal": 35,
+      "total": 35,
+      "paymentMethod": "UPI",
+      "paymentId": "pay_upi_376193",
+      "paymentStatus": "paid",
+      "status": "queued",
+      "qrToken": "QRT-406-5E",
+      "qrDataUrl": "data:image/png;base64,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",
+      "predictedPrepMinutes": 4.2,
+      "aiRecommendedStartIso": "2026-11-28T06:03:48.000Z",
+      "predictedReadyIso": "2026-12-04T08:40:28.114Z",
+      "predictedPickupEtaIso": "2026-12-04T08:40:28.114Z",
+      "delayMinutes": 0,
+      "noShowRiskScore": 0.08,
+      "priorityScore": 82,
+      "createdAt": "2026-12-04T08:36:16.193Z",
+      "reviewed": false
+    },
+    {
+      "id": "ord-1796228175922",
+      "tokenCode": "QC-405",
+      "studentId": "stu-1",
+      "studentName": "Aarav Sharma",
+      "vendorId": "vnd-1796036109907",
+      "vendorName": "Mingos",
+      "canteenId": "cnt-1",
+      "slotId": "slot-1",
+      "slotLabel": "11:40 AM – 11:50 AM",
+      "slotStartIso": "2026-11-28T06:10:00.000Z",
+      "items": [
+        {
+          "itemId": "mingos-coffee",
+          "name": "Coffee",
+          "qty": 1,
+          "unitPrice": 15,
+          "customizations": [],
+          "basePrepMinutes": 5
+        },
+        {
+          "itemId": "mingos-tatte-idly",
+          "name": "Tatte Idly",
+          "qty": 1,
+          "unitPrice": 25,
+          "customizations": [],
+          "basePrepMinutes": 5
+        }
+      ],
+      "subtotal": 40,
+      "total": 40,
+      "paymentMethod": "UPI",
+      "paymentId": "pay_upi_175965",
+      "paymentStatus": "paid",
+      "status": "collected",
+      "qrToken": "QRT-405-CG",
+      "qrDataUrl": "data:image/png;base64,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",
+      "predictedPrepMinutes": 5.8,
+      "actualPrepMinutes": 1,
+      "aiRecommendedStartIso": "2026-11-28T06:02:12.000Z",
+      "predictedReadyIso": "2026-12-02T16:22:44.482Z",
+      "predictedPickupEtaIso": "2026-12-02T16:22:03.922Z",
+      "delayMinutes": 0,
+      "noShowRiskScore": 0.1,
+      "priorityScore": 82,
+      "createdAt": "2026-12-02T16:16:15.965Z",
+      "startedAt": "2026-12-02T16:16:56.482Z",
+      "readyAt": "2026-12-02T16:17:03.448Z",
+      "collectedAt": "2026-12-02T16:17:07.241Z",
+      "reviewed": false
+    }
+  ],
   "reviews": [],
-  "notifications": [],
+  "notifications": [
+    {
+      "vendorId": "vnd-1796036109907",
+      "type": "order",
+      "title": "New Live Order QC-406",
+      "message": "1x Idly (2 PC) for 11:40 AM – 11:50 AM.",
+      "id": "ntf-1796373376641-703",
+      "read": false,
+      "createdAt": "2026-12-04T08:36:16.645Z"
+    },
+    {
+      "userId": "stu-1",
+      "type": "order",
+      "title": "Pre-order QC-406 Confirmed",
+      "message": "Mingos scheduled for 11:40 AM – 11:50 AM. AI Pickup ETA ~4.2m prep.",
+      "id": "ntf-1796373376449-538",
+      "read": false,
+      "createdAt": "2026-12-04T08:36:16.449Z"
+    },
+    {
+      "id": "ntf-1796228176424-900",
+      "userId": "stu-1",
+      "type": "order",
+      "title": "Pre-order QC-405 Confirmed",
+      "message": "Mingos scheduled for 11:40 AM – 11:50 AM. AI Pickup ETA ~5.8m prep.",
+      "read": false,
+      "createdAt": "2026-12-02T16:16:16.424Z"
+    },
+    {
+      "id": "ntf-1796228176557-107",
+      "vendorId": "vnd-1796036109907",
+      "type": "order",
+      "title": "New Live Order QC-405",
+      "message": "1x Coffee, 1x Tatte Idly for 11:40 AM – 11:50 AM.",
+      "read": false,
+      "createdAt": "2026-12-02T16:16:16.557Z"
+    },
+    {
+      "id": "ntf-1796228216482-733",
+      "userId": "stu-1",
+      "type": "order",
+      "title": "Preparing QC-405",
+      "message": "Mingos started cooking your order. Ready in ~5.8 mins.",
+      "read": false,
+      "createdAt": "2026-12-02T16:16:56.482Z"
+    },
+    {
+      "id": "ntf-1796228223448-211",
+      "userId": "stu-1",
+      "type": "order",
+      "title": "Order QC-405 Ready for Pickup!",
+      "message": "Head to Mingos and show QR token QRT-405-CG.",
+      "read": false,
+      "createdAt": "2026-12-02T16:17:03.448Z"
+    }
+  ],
   "economy": {
     "id": "current",
     "dateLabel": "2026-11-28",

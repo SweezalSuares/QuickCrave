@@ -345,6 +345,26 @@ async function seedIfEmpty() {
     return;
   }
 
+  if (snapshot?.menuItems?.length > 0) {
+    const [vendors, existingItems] = await Promise.all([
+      VendorModel.find({}, { id: 1, _id: 0 }).lean(),
+      MenuItemModel.find(
+        { id: { $in: snapshot.menuItems.map(item => item.id) } },
+        { id: 1, _id: 0 }
+      ).lean(),
+    ]);
+    const vendorIds = new Set(vendors.map(vendor => vendor.id));
+    const existingIds = new Set(existingItems.map(item => item.id));
+    const missingItems = snapshot.menuItems.filter(item => {
+      if (!vendorIds.has(item.vendorId) || existingIds.has(item.id)) return false;
+      existingIds.add(item.id);
+      return true;
+    });
+    if (missingItems.length > 0) {
+      await MenuItemModel.insertMany(missingItems);
+    }
+  }
+
   // Ensure faculty demo user and economy record exist on upgraded DBs
   const hasFaculty = await UserModel.exists({ role: 'faculty' });
   if (!hasFaculty) {
