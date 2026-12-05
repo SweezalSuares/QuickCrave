@@ -21,6 +21,45 @@
       "createdAt": "2026-11-28T05:51:38.876Z"
     },
     {
+      "id": "stu-2",
+      "name": "Diya Nair",
+      "email": "diya@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "student",
+      "rollNumber": "EC24B0819",
+      "department": "Electronics",
+      "dietaryPreference": "all",
+      "upiId": "diya.nair@oksbi",
+      "breakWindowIds": [
+        "brk-lunch",
+        "brk-afternoon"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
+      "id": "stu-3",
+      "name": "Rohan Verma",
+      "email": "rohan@campus.edu",
+      "passwordHash": "$2b$10$pf8M2dar66cvmlMMFZhVyOlmqQy7AL0/RqlaC9/cWEBUn1U68.H.G",
+      "role": "student",
+      "rollNumber": "ME23B0411",
+      "department": "Mechanical",
+      "dietaryPreference": "high-protein",
+      "upiId": "rohan.v@okicici",
+      "breakWindowIds": [
+        "brk-lunch"
+      ],
+      "favoriteItemIds": [],
+      "noShowCount": 0,
+      "totalOrders": 0,
+      "active": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
+    },
+    {
       "id": "fac-1",
       "name": "Dr. Meera Krishnan",
       "email": "meera.faculty@campus.edu",
@@ -1233,45 +1272,6 @@
   "inventory": [],
   "orders": [
     {
-      "id": "ord-1796373376114",
-      "tokenCode": "QC-406",
-      "studentId": "stu-1",
-      "studentName": "Aarav Sharma",
-      "vendorId": "vnd-1796036109907",
-      "vendorName": "Mingos",
-      "canteenId": "cnt-1",
-      "slotId": "slot-1",
-      "slotLabel": "11:40 AM – 11:50 AM",
-      "slotStartIso": "2026-11-28T06:10:00.000Z",
-      "items": [
-        {
-          "itemId": "mingos-idly",
-          "name": "Idly (2 PC)",
-          "qty": 1,
-          "unitPrice": 35,
-          "customizations": [],
-          "basePrepMinutes": 5
-        }
-      ],
-      "subtotal": 35,
-      "total": 35,
-      "paymentMethod": "UPI",
-      "paymentId": "pay_upi_376193",
-      "paymentStatus": "paid",
-      "status": "queued",
-      "qrToken": "QRT-406-5E",
-      "qrDataUrl": "data:image/png;base64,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",
-      "predictedPrepMinutes": 4.2,
-      "aiRecommendedStartIso": "2026-11-28T06:03:48.000Z",
-      "predictedReadyIso": "2026-12-04T08:40:28.114Z",
-      "predictedPickupEtaIso": "2026-12-04T08:40:28.114Z",
-      "delayMinutes": 0,
-      "noShowRiskScore": 0.08,
-      "priorityScore": 82,
-      "createdAt": "2026-12-04T08:36:16.193Z",
-      "reviewed": false
-    },
-    {
       "id": "ord-1796228175922",
       "tokenCode": "QC-405",
       "studentId": "stu-1",
@@ -1321,28 +1321,49 @@
       "readyAt": "2026-12-02T16:17:03.448Z",
       "collectedAt": "2026-12-02T16:17:07.241Z",
       "reviewed": false
+    },
+    {
+      "id": "ord-1796373376114",
+      "tokenCode": "QC-406",
+      "studentId": "stu-1",
+      "studentName": "Aarav Sharma",
+      "vendorId": "vnd-1796036109907",
+      "vendorName": "Mingos",
+      "canteenId": "cnt-1",
+      "slotId": "slot-1",
+      "slotLabel": "11:40 AM – 11:50 AM",
+      "slotStartIso": "2026-11-28T06:10:00.000Z",
+      "items": [
+        {
+          "itemId": "mingos-idly",
+          "name": "Idly (2 PC)",
+          "qty": 1,
+          "unitPrice": 35,
+          "customizations": [],
+          "basePrepMinutes": 5
+        }
+      ],
+      "subtotal": 35,
+      "total": 35,
+      "paymentMethod": "UPI",
+      "paymentId": "pay_upi_376193",
+      "paymentStatus": "paid",
+      "status": "queued",
+      "qrToken": "QRT-406-5E",
+      "qrDataUrl": "data:image/png;base64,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",
+      "predictedPrepMinutes": 4.2,
+      "aiRecommendedStartIso": "2026-11-28T06:03:48.000Z",
+      "predictedReadyIso": "2026-12-04T08:40:28.114Z",
+      "predictedPickupEtaIso": "2026-12-04T08:40:28.114Z",
+      "delayMinutes": 0,
+      "noShowRiskScore": 0.08,
+      "priorityScore": 82,
+      "createdAt": "2026-12-04T08:36:16.193Z",
+      "reviewed": false
     }
   ],
   "reviews": [],
   "notifications": [
-    {
-      "vendorId": "vnd-1796036109907",
-      "type": "order",
-      "title": "New Live Order QC-406",
-      "message": "1x Idly (2 PC) for 11:40 AM – 11:50 AM.",
-      "id": "ntf-1796373376641-703",
-      "read": false,
-      "createdAt": "2026-12-04T08:36:16.645Z"
-    },
-    {
-      "userId": "stu-1",
-      "type": "order",
-      "title": "Pre-order QC-406 Confirmed",
-      "message": "Mingos scheduled for 11:40 AM – 11:50 AM. AI Pickup ETA ~4.2m prep.",
-      "id": "ntf-1796373376449-538",
-      "read": false,
-      "createdAt": "2026-12-04T08:36:16.449Z"
-    },
     {
       "id": "ntf-1796228176424-900",
       "userId": "stu-1",
@@ -1378,6 +1399,24 @@
       "message": "Head to Mingos and show QR token QRT-405-CG.",
       "read": false,
       "createdAt": "2026-12-02T16:17:03.448Z"
+    },
+    {
+      "id": "ntf-1796373376449-538",
+      "userId": "stu-1",
+      "type": "order",
+      "title": "Pre-order QC-406 Confirmed",
+      "message": "Mingos scheduled for 11:40 AM – 11:50 AM. AI Pickup ETA ~4.2m prep.",
+      "read": false,
+      "createdAt": "2026-12-04T08:36:16.449Z"
+    },
+    {
+      "id": "ntf-1796373376641-703",
+      "vendorId": "vnd-1796036109907",
+      "type": "order",
+      "title": "New Live Order QC-406",
+      "message": "1x Idly (2 PC) for 11:40 AM – 11:50 AM.",
+      "read": false,
+      "createdAt": "2026-12-04T08:36:16.645Z"
     }
   ],
   "economy": {
