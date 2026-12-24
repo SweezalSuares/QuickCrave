@@ -53,10 +53,22 @@ function signToken(payload) {
 }
 
 function appBaseUrl(req) {
-  return (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+  const configuredUrl = process.env.APP_URL && !process.env.APP_URL.includes('MY_APP_URL')
+    ? process.env.APP_URL
+    : `${req.protocol}://${req.get('host')}`;
+  return configuredUrl.replace(/\/$/, '');
 }
 
 function createEmailTransport() {
+  if (process.env.SMTP_SERVICE) {
+    return nodemailer.createTransport({
+      service: process.env.SMTP_SERVICE,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
+  }
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
     return null;
   }
@@ -241,9 +253,11 @@ async function startServer() {
         message: 'Verification email sent. Check your inbox and verify your email before signing in.',
       });
     } catch (error) {
-      db.users = db.users.filter(u => u.id !== newUser.id);
-      await saveDb(db);
-      res.status(503).json({ error: error instanceof Error ? error.message : 'Unable to send verification email' });
+      res.status(201).json({
+        emailVerificationRequired: true,
+        emailDeliveryPending: true,
+        message: 'Account created, but the verification email could not be sent yet. Use “Send verification link again” after the mail server is configured.',
+      });
     }
   });
 
@@ -257,20 +271,20 @@ async function startServer() {
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const db = await getDb();
     const user = db.users.find(u => u.email.toLowerCase() === email);
-    if (
+    const invalid =
       !user ||
       user.emailVerificationTokenHash !== tokenHash ||
       !user.emailVerificationExpiresAt ||
-      new Date(user.emailVerificationExpiresAt).getTime() < Date.now()
-    ) {
-      res.status(400).json({ error: 'Verification link is invalid or has expired' });
+      new Date(user.emailVerificationExpiresAt).getTime() < Date.now();
+    if (invalid) {
+      res.status(400).send(`<!doctype html><html><body style="font-family:Arial;text-align:center;padding:48px"><h1>Verification link invalid or expired</h1><p>Request a new verification link and try again.</p></body></html>`);
       return;
     }
     user.emailVerified = true;
     delete user.emailVerificationTokenHash;
     delete user.emailVerificationExpiresAt;
     await saveDb(db);
-    res.json({ verified: true, message: 'Email verified successfully. You can now sign in.' });
+    res.send(`<!doctype html><html><body style="font-family:Arial;text-align:center;padding:48px"><h1 style="color:#14532d">Email verified</h1><p>Your QuickCrave account is active.</p><p><a href="/" style="display:inline-block;padding:12px 18px;background:#14532d;color:white;text-decoration:none;border-radius:8px">Sign in</a></p></body></html>`);
   });
 
   app.post('/api/auth/resend-verification', async (req, res) => {
@@ -293,7 +307,10 @@ async function startServer() {
       await sendVerificationEmail(req, user, verificationToken);
       res.json({ message: 'A new verification email has been sent.' });
     } catch (error) {
-      res.status(503).json({ error: error instanceof Error ? error.message : 'Unable to send verification email' });
+      res.status(503).json({
+        error: 'The verification email could not be sent. Mail delivery is not configured or unavailable.',
+        emailVerificationRequired: true,
+      });
     }
   });
 

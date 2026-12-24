@@ -12,8 +12,8 @@
       "noShowCount": 0,
       "totalOrders": 0,
       "active": true,
-      "createdAt": "2026-11-28T05:51:38.876Z",
-      "emailVerified": true
+      "emailVerified": true,
+      "createdAt": "2026-11-28T05:51:38.876Z"
     }
   ],
   "canteens": [

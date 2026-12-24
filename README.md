@@ -37,6 +37,10 @@ cp .env.example .env
 | `JWT_SECRET` | Secret key for signing 7-day JWT auth tokens | Automatically generated & persisted in `data/.jwt-secret` |
 | `GEMINI_API_KEY` | Google Gemini API key for the built-in AI Assistant | Falls back to live campus context-aware helper |
 | `APP_URL` | Hosted application URL | `http://localhost:3000` |
+| `SMTP_SERVICE` | Optional Nodemailer service name, such as `gmail` | SMTP delivery disabled when not configured |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | Custom SMTP server settings | Used when `SMTP_SERVICE` is blank |
+| `SMTP_USER` / `SMTP_PASS` | SMTP account or app credentials | Required for email delivery |
+| `EMAIL_FROM` | Sender name and address | Defaults to `SMTP_USER` |
 
 ### 3. Start the Development Server
 Runs Express, Socket.IO, MongoDB initialization, and Vite dev middleware together on **port 3000**:
@@ -58,15 +62,15 @@ npm run lint
 
 ---
 
-## Default Demo Accounts
+## Default Account
 
-All pre-seeded accounts use the password **`campus123`**:
+The app keeps one pre-seeded Campus Admin account. Demo student and faculty accounts are not created.
 
 | Role | Name | Email | Capabilities |
 | --- | --- | --- | --- |
-| **Student** | Aarav Sharma | `aarav@campus.edu` | Browse shops, pre-order, QR pickup, order history, personal analytics |
-| **Faculty** | Dr. Meera Krishnan | `meera.faculty@campus.edu` | Same ordering, QR pickup, history & personal analytics as students |
 | **Admin** | Campus Ops Admin | `admin@campus.edu` | Manage shops, daily economy pricing, campus analytics, users & exports |
+
+Student and faculty accounts must register. A verification link is sent to the registered email address and must be opened before login.
 
 ---
 

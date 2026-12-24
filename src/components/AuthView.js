@@ -31,11 +31,35 @@ export const AuthView = ({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [verificationEmailNeeded, setVerificationEmailNeeded] = useState(false);
+
+  async function resendVerification() {
+    if (!email) {
+      setError('Enter the email address used during registration.');
+      return;
+    }
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await apiFetch('/api/auth/resend-verification', {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+      });
+      setSuccess(res.message);
+      setVerificationEmailNeeded(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to send verification email');
+      setVerificationEmailNeeded(true);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
     setSuccess(null);
+    setVerificationEmailNeeded(false);
     setLoading(true);
     try {
       if (mode === 'login') {
@@ -59,10 +83,14 @@ export const AuthView = ({
           }),
         });
         setSuccess(res.message);
+        setVerificationEmailNeeded(res.emailVerificationRequired && res.emailDeliveryPending);
         setPassword('');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed');
+      if (err?.data?.emailVerificationRequired) {
+        setVerificationEmailNeeded(true);
+      }
     } finally {
       setLoading(false);
     }
@@ -241,6 +269,16 @@ export const AuthView = ({
                 <div className="mb-4 px-3.5 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700">
                   {success}
                 </div>
+              )}
+              {verificationEmailNeeded && (
+                <button
+                  type="button"
+                  onClick={resendVerification}
+                  disabled={loading || !email}
+                  className="mb-4 w-full px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-xs font-semibold text-[#14532D] hover:bg-emerald-100 disabled:opacity-60"
+                >
+                  {loading ? 'Sending...' : 'Send verification link again'}
+                </button>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
