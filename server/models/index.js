@@ -19,6 +19,9 @@ const UserSchema = new Schema(
     noShowCount: { type: Number, default: 0 },
     totalOrders: { type: Number, default: 0 },
     active: { type: Boolean, default: true },
+    emailVerified: { type: Boolean, default: true },
+    emailVerificationTokenHash: String,
+    emailVerificationExpiresAt: String,
     createdAt: { type: String, required: true },
   },
   { versionKey: false }

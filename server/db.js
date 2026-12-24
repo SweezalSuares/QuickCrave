@@ -133,40 +133,6 @@ function buildSeedPayload() {
 
   const users = [
     {
-      id: 'stu-1',
-      name: 'Aarav Sharma',
-      email: 'aarav@campus.edu',
-      passwordHash: passHash,
-      role: 'student',
-      rollNumber: 'CS24B1042',
-      department: 'Computer Science',
-      dietaryPreference: 'veg',
-      upiId: 'aarav.sharma@okaxis',
-      breakWindowIds: ['brk-morning', 'brk-lunch'],
-      favoriteItemIds: [],
-      noShowCount: 0,
-      totalOrders: 0,
-      active: true,
-      createdAt: nowIso,
-    },
-    {
-      id: 'fac-1',
-      name: 'Dr. Meera Krishnan',
-      email: 'meera.faculty@campus.edu',
-      passwordHash: passHash,
-      role: 'faculty',
-      rollNumber: 'FAC-CSE-08',
-      department: 'Computer Science',
-      dietaryPreference: 'veg',
-      upiId: 'meera.k@okcampus',
-      breakWindowIds: ['brk-morning', 'brk-lunch'],
-      favoriteItemIds: [],
-      noShowCount: 0,
-      totalOrders: 0,
-      active: true,
-      createdAt: nowIso,
-    },
-    {
       id: 'adm-1',
       name: 'Campus Ops Admin',
       email: 'admin@campus.edu',
@@ -175,6 +141,7 @@ function buildSeedPayload() {
       noShowCount: 0,
       totalOrders: 0,
       active: true,
+      emailVerified: true,
       createdAt: nowIso,
     },
   ];
@@ -264,10 +231,25 @@ async function seedIfEmpty() {
   const seed = buildSeedPayload();
   const snapshot = readSnapshot();
 
+  // Demo accounts are not part of the production account model. Keep one
+  // bootstrapped campus admin and remove all student, faculty, and vendor users.
+  await UserModel.deleteMany({ role: { $ne: 'admin' } });
+  const existingAdmin = await UserModel.findOne({ role: 'admin' }).lean();
+  if (!existingAdmin) {
+    await UserModel.create(seed.users[0]);
+  } else if (!existingAdmin.emailVerified) {
+    await UserModel.updateOne(
+      { id: existingAdmin.id },
+      { $set: { emailVerified: true, emailVerificationTokenHash: undefined, emailVerificationExpiresAt: undefined } }
+    );
+  }
+
   if (userCount === 0) {
     if (snapshot) {
+      const adminUsers = snapshot.users?.filter(u => u.role === 'admin') || [];
+      const adminUser = adminUsers[0] || seed.users[0];
       await Promise.all([
-        snapshot.users?.length ? UserModel.insertMany(snapshot.users) : Promise.resolve(),
+        UserModel.updateOne({ id: adminUser.id }, { $set: adminUser }, { upsert: true }),
         snapshot.canteens?.length ? CanteenModel.insertMany(snapshot.canteens) : Promise.resolve(),
         snapshot.vendors?.length ? VendorModel.insertMany(snapshot.vendors) : Promise.resolve(),
         snapshot.breakWindows?.length ? BreakWindowModel.insertMany(snapshot.breakWindows) : Promise.resolve(),
@@ -329,13 +311,6 @@ async function seedIfEmpty() {
     if (missingItems.length > 0) {
       await MenuItemModel.insertMany(missingItems);
     }
-  }
-
-  // Ensure faculty demo user and economy record exist on upgraded DBs
-  const hasFaculty = await UserModel.exists({ role: 'faculty' });
-  if (!hasFaculty) {
-    const facUser = seed.users.find(u => u.role === 'faculty');
-    if (facUser) await UserModel.create(facUser);
   }
 
   const hasEconomy = await EconomySettingModel.exists({ id: 'current' });

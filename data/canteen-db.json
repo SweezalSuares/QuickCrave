@@ -1,46 +1,6 @@
 {
   "users": [
     {
-      "id": "stu-1",
-      "name": "Aarav Sharma",
-      "email": "aarav@campus.edu",
-      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
-      "role": "student",
-      "rollNumber": "CS24B1042",
-      "department": "Computer Science",
-      "dietaryPreference": "veg",
-      "upiId": "aarav.sharma@okaxis",
-      "breakWindowIds": [
-        "brk-morning",
-        "brk-lunch"
-      ],
-      "favoriteItemIds": [],
-      "noShowCount": 0,
-      "totalOrders": 0,
-      "active": true,
-      "createdAt": "2026-11-20T13:50:05.859Z"
-    },
-    {
-      "id": "fac-1",
-      "name": "Dr. Meera Krishnan",
-      "email": "meera.faculty@campus.edu",
-      "passwordHash": "$2b$10$tByd.7H7OMa2P7xZRuL.sud1.vVg5apzDJ3gUKdcQPCO3DEXqCVou",
-      "role": "faculty",
-      "rollNumber": "FAC-CSE-08",
-      "department": "Computer Science",
-      "dietaryPreference": "veg",
-      "upiId": "meera.k@okcampus",
-      "breakWindowIds": [
-        "brk-morning",
-        "brk-lunch"
-      ],
-      "favoriteItemIds": [],
-      "noShowCount": 0,
-      "totalOrders": 0,
-      "active": true,
-      "createdAt": "2026-11-20T13:50:05.859Z"
-    },
-    {
       "id": "adm-1",
       "name": "Campus Ops Admin",
       "email": "admin@campus.edu",
@@ -49,19 +9,8 @@
       "noShowCount": 0,
       "totalOrders": 0,
       "active": true,
-      "createdAt": "2026-11-20T13:50:05.859Z"
-    },
-    {
-      "id": "vnd-u-1795183512095",
-      "name": "Mingos",
-      "email": "mingos@gmail.com",
-      "passwordHash": "$2b$10$6obqIgfE7BRg.PnfOuxhfu56VBiE.WkS7kJPSwu4NakdIQ3tC50sG",
-      "role": "vendor",
-      "vendorId": "vnd-1795183512095",
-      "noShowCount": 0,
-      "totalOrders": 0,
-      "active": true,
-      "createdAt": "2026-11-20T14:05:12.218Z"
+      "createdAt": "2026-11-20T13:50:05.859Z",
+      "emailVerified": true
     }
   ],
   "canteens": [

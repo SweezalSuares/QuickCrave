@@ -3,20 +3,11 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
-  GraduationCap,
   Leaf,
-  ShieldCheck,
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
 import { apiFetch, setStoredToken } from '../lib/api';
-
-const DEMO_ACCOUNTS = [
-  { label: 'Student', sub: 'Aarav Sharma', email: 'aarav@campus.edu', icon: GraduationCap },
-  { label: 'Faculty', sub: 'Dr. Meera Krishnan', email: 'meera.faculty@campus.edu', icon: BookOpen },
-  { label: 'Campus Admin', sub: 'Shops, Economy & Ops', email: 'admin@campus.edu', icon: ShieldCheck },
-];
 
 export const AuthView = ({
   initialMode = 'login',
@@ -29,8 +20,9 @@ export const AuthView = ({
 
   // Shared fields
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('aarav@campus.edu');
-  const [password, setPassword] = useState('campus123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [success, setSuccess] = useState(null);
 
   // Student / Faculty fields
   const [rollNumber, setRollNumber] = useState('CS25B112');
@@ -43,6 +35,7 @@ export const AuthView = ({
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
+    setSuccess(null);
     setLoading(true);
     try {
       if (mode === 'login') {
@@ -65,40 +58,11 @@ export const AuthView = ({
             dietaryPreference,
           }),
         });
-        setStoredToken(res.token);
-        onAuthenticated(res.user);
-      } else {
-        const res = await apiFetch('/api/auth/register', {
-          method: 'POST',
-          body: JSON.stringify({
-            role: 'admin',
-            name,
-            email,
-            password,
-          }),
-        });
-        setStoredToken(res.token);
-        onAuthenticated(res.user);
+        setSuccess(res.message);
+        setPassword('');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed');
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleDemoLogin(demoEmail) {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await apiFetch('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email: demoEmail, password: 'campus123' }),
-      });
-      setStoredToken(res.token);
-      onAuthenticated(res.user);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Demo login failed');
     } finally {
       setLoading(false);
     }
@@ -200,31 +164,9 @@ export const AuthView = ({
           </div>
 
           <div className="mt-8 pt-6 border-t border-emerald-400/20">
-            <div className="text-[11px] font-medium text-emerald-200 mb-3">
-              Demo Access (<span className="font-mono text-amber-300">campus123</span>)
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-              {DEMO_ACCOUNTS.map(acc => {
-                const Icon = acc.icon;
-                return (
-                  <motion.button
-                    key={acc.email}
-                    whileHover={{ x: 3 }}
-                    whileTap={{ scale: 0.99 }}
-                    type="button"
-                    disabled={loading}
-                    onClick={() => handleDemoLogin(acc.email)}
-                    className="flex items-center gap-2.5 text-left px-3 py-2 rounded-lg bg-emerald-950/55 hover:bg-emerald-900/70 border border-emerald-400/20 transition-colors"
-                  >
-                    <Icon className="w-4 h-4 text-amber-300 shrink-0" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-white truncate">{acc.label}</div>
-                      <div className="text-[11px] text-emerald-200/80 truncate">{acc.sub}</div>
-                    </div>
-                  </motion.button>
-                );
-              })}
-            </div>
+            <p className="text-[11px] text-emerald-200/85">
+              Sign in with a verified campus account or create a student/faculty account.
+            </p>
           </div>
         </div>
 
@@ -235,7 +177,6 @@ export const AuthView = ({
               { id: 'login', label: 'Sign In' },
               { id: 'student-reg', label: 'Student Register' },
               { id: 'faculty-reg', label: 'Faculty Register' },
-              { id: 'admin-reg', label: 'Admin Register' },
             ].map(tabItem => {
               const active = mode === tabItem.id;
               return (
@@ -245,6 +186,7 @@ export const AuthView = ({
                   onClick={() => {
                     setMode(tabItem.id);
                     setError(null);
+                    setSuccess(null);
                     if (tabItem.id === 'student-reg') {
                       setEmail('');
                       setPassword('');
@@ -253,9 +195,6 @@ export const AuthView = ({
                       setEmail('');
                       setPassword('');
                       setRollNumber('FAC-CSE-12');
-                    } else if (tabItem.id === 'admin-reg') {
-                      setEmail('');
-                      setPassword('');
                     }
                   }}
                   className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
@@ -283,15 +222,11 @@ export const AuthView = ({
                   ? 'Sign in to QuickCrave'
                   : mode === 'student-reg'
                   ? 'Student Registration'
-                  : mode === 'faculty-reg'
-                  ? 'Faculty Registration'
-                  : 'Admin Registration'}
+                  : 'Faculty Registration'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
                 {mode === 'faculty-reg'
                   ? 'Full pre-order, live QR pickup, history & order analytics for faculty.'
-                  : mode === 'admin-reg'
-                  ? 'Manage vendor shops, economy pricing, and campus roles.'
                   : mode === 'student-reg'
                   ? 'Create your account to pre-order from campus shops.'
                   : 'Sign in with your campus account.'}
@@ -302,6 +237,11 @@ export const AuthView = ({
                   {error}
                 </div>
               )}
+              {success && (
+                <div className="mb-4 px-3.5 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700">
+                  {success}
+                </div>
+              )}
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 {mode !== 'login' && (
@@ -309,8 +249,6 @@ export const AuthView = ({
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       {mode === 'faculty-reg'
                         ? 'Faculty Name'
-                        : mode === 'admin-reg'
-                        ? 'Admin Full Name'
                         : 'Full Name'}
                     </label>
                     <input
@@ -321,8 +259,6 @@ export const AuthView = ({
                       placeholder={
                         mode === 'faculty-reg'
                           ? 'Prof. Kavita Iyer'
-                          : mode === 'admin-reg'
-                          ? 'Ananya Menon'
                           : 'Priya Nair'
                       }
                       className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 dark:text-white focus:outline-none focus:border-[#14532D]"
@@ -406,9 +342,7 @@ export const AuthView = ({
                       ? 'Sign In'
                       : mode === 'student-reg'
                       ? 'Create Student Account'
-                      : mode === 'faculty-reg'
-                      ? 'Create Faculty Account'
-                      : 'Create Admin Account'}
+                      : 'Create Faculty Account'}
                   </span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>

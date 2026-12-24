@@ -8,6 +8,7 @@ import { Server as SocketIOServer } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import QRCode from 'qrcode';
+import nodemailer from 'nodemailer';
 import { createServer as createViteServer } from 'vite';
 import { closeMongo, getDb, saveDb, toPublicUser } from './server/db.js';
 import {
@@ -49,6 +50,47 @@ const JWT_SECRET = resolveJwtSecret();
 
 function signToken(payload) {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+}
+
+function appBaseUrl(req) {
+  return (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+}
+
+function createEmailTransport() {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    return null;
+  }
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: String(process.env.SMTP_SECURE || 'false') === 'true',
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+  });
+}
+
+async function sendVerificationEmail(req, user, token) {
+  const transport = createEmailTransport();
+  if (!transport) {
+    throw new Error('Email verification is not configured. Configure SMTP settings and try again.');
+  }
+  const verifyUrl = `${appBaseUrl(req)}/api/auth/verify-email?token=${encodeURIComponent(token)}&email=${encodeURIComponent(user.email)}`;
+  await transport.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
+    to: user.email,
+    subject: 'Verify your QuickCrave account',
+    text: `Welcome to QuickCrave, ${user.name}.\n\nVerify your email address: ${verifyUrl}\n\nThis link expires in 24 hours.`,
+    html: `
+      <div style="font-family:Arial,sans-serif;color:#1e293b">
+        <h2>Verify your QuickCrave account</h2>
+        <p>Welcome, ${user.name}. Confirm your email address to activate your account.</p>
+        <p><a href="${verifyUrl}" style="display:inline-block;padding:12px 18px;background:#14532d;color:#fff;text-decoration:none;border-radius:8px">Verify email</a></p>
+        <p>This link expires in 24 hours.</p>
+      </div>
+    `,
+  });
 }
 
 function requireAuth(req, res, next) {
@@ -151,6 +193,10 @@ async function startServer() {
       res.status(403).json({ error: 'Vendor shops must be registered through the Campus Admin portal.' });
       return;
     }
+    if (role === 'admin') {
+      res.status(403).json({ error: 'Admin accounts cannot be registered.' });
+      return;
+    }
 
     const db = await getDb();
     const normEmail = String(email).trim().toLowerCase();
@@ -161,27 +207,9 @@ async function startServer() {
 
     const passwordHash = bcrypt.hashSync(String(password), 10);
 
-    if (role === 'admin') {
-      const adminUser = {
-        id: `adm-${Date.now()}`,
-        name: String(name).trim(),
-        email: normEmail,
-        passwordHash,
-        role: 'admin',
-        noShowCount: 0,
-        totalOrders: 0,
-        active: true,
-        createdAt: new Date().toISOString(),
-      };
-      db.users.push(adminUser);
-      await saveDb(db);
-      broadcastCampusSync();
-      const token = signToken({ userId: adminUser.id, role: 'admin' });
-      res.status(201).json({ token, user: toPublicUser(adminUser) });
-      return;
-    }
-
     const userRole = role === 'faculty' ? 'faculty' : 'student';
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+    const verificationTokenHash = crypto.createHash('sha256').update(verificationToken).digest('hex');
     const newUser = {
       id: `${userRole === 'faculty' ? 'fac' : 'stu'}-${Date.now()}`,
       name: String(name).trim(),
@@ -197,15 +225,76 @@ async function startServer() {
       noShowCount: 0,
       totalOrders: 0,
       active: true,
+      emailVerified: false,
+      emailVerificationTokenHash: verificationTokenHash,
+      emailVerificationExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
       createdAt: new Date().toISOString(),
     };
 
     db.users.push(newUser);
     await saveDb(db);
     broadcastCampusSync();
+    try {
+      await sendVerificationEmail(req, newUser, verificationToken);
+      res.status(201).json({
+        emailVerificationRequired: true,
+        message: 'Verification email sent. Check your inbox and verify your email before signing in.',
+      });
+    } catch (error) {
+      db.users = db.users.filter(u => u.id !== newUser.id);
+      await saveDb(db);
+      res.status(503).json({ error: error instanceof Error ? error.message : 'Unable to send verification email' });
+    }
+  });
 
-    const token = signToken({ userId: newUser.id, role: newUser.role });
-    res.status(201).json({ token, user: toPublicUser(newUser) });
+  app.get('/api/auth/verify-email', async (req, res) => {
+    const token = String(req.query.token || '');
+    const email = String(req.query.email || '').trim().toLowerCase();
+    if (!token || !email) {
+      res.status(400).json({ error: 'Invalid verification link' });
+      return;
+    }
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+    const db = await getDb();
+    const user = db.users.find(u => u.email.toLowerCase() === email);
+    if (
+      !user ||
+      user.emailVerificationTokenHash !== tokenHash ||
+      !user.emailVerificationExpiresAt ||
+      new Date(user.emailVerificationExpiresAt).getTime() < Date.now()
+    ) {
+      res.status(400).json({ error: 'Verification link is invalid or has expired' });
+      return;
+    }
+    user.emailVerified = true;
+    delete user.emailVerificationTokenHash;
+    delete user.emailVerificationExpiresAt;
+    await saveDb(db);
+    res.json({ verified: true, message: 'Email verified successfully. You can now sign in.' });
+  });
+
+  app.post('/api/auth/resend-verification', async (req, res) => {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    if (!email) {
+      res.status(400).json({ error: 'Email is required' });
+      return;
+    }
+    const db = await getDb();
+    const user = db.users.find(u => u.email.toLowerCase() === email);
+    if (!user || user.emailVerified) {
+      res.status(404).json({ error: 'Unverified account not found' });
+      return;
+    }
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+    user.emailVerificationTokenHash = crypto.createHash('sha256').update(verificationToken).digest('hex');
+    user.emailVerificationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    await saveDb(db);
+    try {
+      await sendVerificationEmail(req, user, verificationToken);
+      res.json({ message: 'A new verification email has been sent.' });
+    } catch (error) {
+      res.status(503).json({ error: error instanceof Error ? error.message : 'Unable to send verification email' });
+    }
   });
 
   app.post('/api/auth/login', async (req, res) => {
@@ -218,6 +307,13 @@ async function startServer() {
     const user = db.users.find(u => u.email.toLowerCase() === String(email).trim().toLowerCase());
     if (!user || !bcrypt.compareSync(String(password), user.passwordHash)) {
       res.status(401).json({ error: 'Invalid email or password' });
+      return;
+    }
+    if (user.role !== 'admin' && user.emailVerified === false) {
+      res.status(403).json({
+        error: 'Please verify your email address before signing in.',
+        emailVerificationRequired: true,
+      });
       return;
     }
     if (!user.active) {
