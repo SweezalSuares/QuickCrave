@@ -83,6 +83,7 @@ export const AuthView = ({
           }),
         });
         setSuccess(res.message);
+        setError(res.error || null);
         setVerificationEmailNeeded(res.emailVerificationRequired && res.emailDeliveryPending);
         setPassword('');
       }

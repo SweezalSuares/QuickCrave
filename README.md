@@ -44,9 +44,9 @@ cp .env.example .env
 
 ### Gmail / Google Workspace Email Verification Setup
 
-For Inbox delivery with `QuickCrave@campus.in`:
+For Inbox delivery with `misssssuares09@gmail.com`:
 
-1. Use a Google Workspace account for `QuickCrave@campus.in`, or verify that address as a send-as alias in Gmail.
+1. Use the `misssssuares09@gmail.com` Gmail account or verify that address as a send-as alias in Gmail.
 2. Enable two-step verification for the account.
 3. Create a Gmail app password.
 4. Set these values in `.env`:
@@ -54,14 +54,14 @@ For Inbox delivery with `QuickCrave@campus.in`:
 ```env
 APP_URL="http://localhost:3000"
 SMTP_SERVICE="gmail"
-SMTP_USER="QuickCrave@campus.in"
+SMTP_USER="misssssuares09@gmail.com"
 SMTP_PASS="<your Google app password>"
-EMAIL_FROM="QuickCrave <QuickCrave@campus.in>"
+EMAIL_FROM="QuickCrave <misssssuares09@gmail.com>"
 ```
 
 5. Restart the server with `npm start`.
 
-Do not commit `.env` or place the app password in chat. Gmail Inbox placement also requires correct SPF, DKIM, and DMARC records for `campus.in`. Domain DNS configuration cannot be handled by the application.
+Do not commit `.env` or place the app password in chat. Gmail Inbox placement cannot be guaranteed; follow Gmail's sender guidelines and avoid unsolicited mail.
 
 ### 3. Start the Development Server
 Runs Express, Socket.IO, MongoDB initialization, and Vite dev middleware together on **port 3000**:

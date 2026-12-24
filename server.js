@@ -61,6 +61,9 @@ function appBaseUrl(req) {
 
 function createEmailTransport() {
   if (process.env.SMTP_SERVICE) {
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      throw new Error('Gmail SMTP needs SMTP_USER and SMTP_PASS. Set SMTP_PASS to the Google App Password in .env, then restart the server.');
+    }
     return nodemailer.createTransport({
       service: process.env.SMTP_SERVICE,
       auth: {
@@ -70,7 +73,7 @@ function createEmailTransport() {
     });
   }
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    return null;
+    throw new Error('Email SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS in .env, then restart the server.');
   }
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -85,9 +88,6 @@ function createEmailTransport() {
 
 async function sendVerificationEmail(req, user, token) {
   const transport = createEmailTransport();
-  if (!transport) {
-    throw new Error('Email verification is not configured. Configure SMTP settings and try again.');
-  }
   const verifyUrl = `${appBaseUrl(req)}/api/auth/verify-email?token=${encodeURIComponent(token)}&email=${encodeURIComponent(user.email)}`;
   await transport.sendMail({
     from: process.env.EMAIL_FROM || process.env.SMTP_USER,
@@ -253,10 +253,16 @@ async function startServer() {
         message: 'Verification email sent. Check your inbox and verify your email before signing in.',
       });
     } catch (error) {
+      console.error('[QuickCrave email delivery failed]', {
+        code: error?.code,
+        responseCode: error?.responseCode,
+        command: error?.command,
+      });
       res.status(201).json({
         emailVerificationRequired: true,
         emailDeliveryPending: true,
-        message: 'Account created, but the verification email could not be sent yet. Use “Send verification link again” after the mail server is configured.',
+        error: error instanceof Error ? error.message : 'Email delivery failed. Check the SMTP configuration.',
+        message: 'Account created but not verified. Configure email delivery, then request a new verification link.',
       });
     }
   });
@@ -300,6 +306,8 @@ async function startServer() {
       return;
     }
     const verificationToken = crypto.randomBytes(32).toString('hex');
+    const previousTokenHash = user.emailVerificationTokenHash;
+    const previousExpiry = user.emailVerificationExpiresAt;
     user.emailVerificationTokenHash = crypto.createHash('sha256').update(verificationToken).digest('hex');
     user.emailVerificationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
     await saveDb(db);
@@ -307,8 +315,16 @@ async function startServer() {
       await sendVerificationEmail(req, user, verificationToken);
       res.json({ message: 'A new verification email has been sent.' });
     } catch (error) {
+      user.emailVerificationTokenHash = previousTokenHash;
+      user.emailVerificationExpiresAt = previousExpiry;
+      await saveDb(db);
+      console.error('[QuickCrave email delivery failed]', {
+        code: error?.code,
+        responseCode: error?.responseCode,
+        command: error?.command,
+      });
       res.status(503).json({
-        error: 'The verification email could not be sent. Mail delivery is not configured or unavailable.',
+        error: error instanceof Error ? error.message : 'Email delivery failed. Check the SMTP configuration.',
         emailVerificationRequired: true,
       });
     }
