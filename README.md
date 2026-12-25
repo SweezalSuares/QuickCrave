@@ -37,31 +37,24 @@ cp .env.example .env
 | `JWT_SECRET` | Secret key for signing 7-day JWT auth tokens | Automatically generated & persisted in `data/.jwt-secret` |
 | `GEMINI_API_KEY` | Google Gemini API key for the built-in AI Assistant | Falls back to live campus context-aware helper |
 | `APP_URL` | Hosted application URL | `http://localhost:3000` |
-| `SMTP_SERVICE` | Optional Nodemailer service name, such as `gmail` | SMTP delivery disabled when not configured |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | Custom SMTP server settings | Used when `SMTP_SERVICE` is blank |
-| `SMTP_USER` / `SMTP_PASS` | SMTP account or app credentials | Required for email delivery |
-| `EMAIL_FROM` | Sender name and address | Defaults to `SMTP_USER` |
+| `RESEND_API_KEY` | Resend API key used to send verification emails | Required for registration email delivery |
+| `EMAIL_FROM` | Sender address on a domain verified with Resend | Required for registration email delivery |
 
-### Gmail / Google Workspace Email Verification Setup
+### Resend Email Verification Setup
 
-For Gmail delivery:
-
-1. Use a Gmail account or verify the sender address as a send-as alias in Gmail.
-2. Enable two-step verification for the account.
-3. Create a Gmail app password.
-4. Set these values in `.env`:
+1. Create a Resend account and verify a sender domain.
+2. Create an API key with permission to send email.
+3. Set these values in `.env`:
 
 ```env
-APP_URL="http://localhost:3000"
-SMTP_SERVICE="gmail"
-SMTP_USER="your-gmail-address@gmail.com"
-SMTP_PASS="your-google-app-password"
-EMAIL_FROM="QuickCrave <your-gmail-address@gmail.com>"
+APP_URL="https://your-public-quickcrave-url"
+RESEND_API_KEY="re_your_resend_api_key"
+EMAIL_FROM="QuickCrave <verify@your-verified-domain.com>"
 ```
 
-5. Restart the server with `npm start`.
+4. Restart the server with `npm start`.
 
-Do not commit `.env` or place the app password in chat. Gmail Inbox placement cannot be guaranteed; follow Gmail's sender guidelines and avoid unsolicited mail.
+Keep the API key only in `.env` or your hosting provider's secret manager; never commit it. The sender domain must be verified with Resend, and `APP_URL` must be the public HTTPS address so recipients can open verification links.
 
 ### 3. Start the Development Server
 Runs Express, Socket.IO, MongoDB initialization, and Vite dev middleware together on **port 3000**:

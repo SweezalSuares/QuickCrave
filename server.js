@@ -8,7 +8,6 @@ import { Server as SocketIOServer } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import QRCode from 'qrcode';
-import nodemailer from 'nodemailer';
 import { createServer as createViteServer } from 'vite';
 import { closeMongo, getDb, saveDb, toPublicUser } from './server/db.js';
 import {
@@ -59,56 +58,59 @@ function appBaseUrl(req) {
   return configuredUrl.replace(/\/$/, '');
 }
 
-function createEmailTransport() {
-  const smtpUser = String(process.env.SMTP_USER || '').trim();
-  const smtpPass = String(process.env.SMTP_PASS || '').trim();
-  const smtpService =
-    String(process.env.SMTP_SERVICE || '').trim() ||
-    (/@gmail\.com$/i.test(smtpUser) ? 'gmail' : '');
-
-  if (smtpService) {
-    if (!smtpUser || !smtpPass) {
-      throw new Error('Gmail email delivery needs SMTP_USER and SMTP_PASS. Set SMTP_PASS to the Google App Password in .env, then restart the server.');
-    }
-    return nodemailer.createTransport({
-      service: smtpService,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-  }
-  if (!process.env.SMTP_HOST || !smtpUser || !smtpPass) {
-    throw new Error('Email SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS in .env, then restart the server.');
-  }
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: String(process.env.SMTP_SECURE || 'false') === 'true',
-    auth: {
-      user: smtpUser,
-      pass: smtpPass,
-    },
-  });
-}
-
 async function sendVerificationEmail(req, user, token) {
-  const transport = createEmailTransport();
+  const apiKey = String(process.env.RESEND_API_KEY || '').trim();
+  const from = String(process.env.EMAIL_FROM || '').trim();
+  if (!apiKey) {
+    throw new Error('Resend is not configured. Set RESEND_API_KEY in .env, then restart the server.');
+  }
+  if (!from || from.includes('your-verified-domain')) {
+    throw new Error('Set EMAIL_FROM to an address on a domain verified in Resend.');
+  }
+
+  const escapedName = String(user.name).replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]);
   const verifyUrl = `${appBaseUrl(req)}/api/auth/verify-email?token=${encodeURIComponent(token)}&email=${encodeURIComponent(user.email)}`;
-  await transport.sendMail({
-    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
-    to: user.email,
-    subject: 'Verify your QuickCrave account',
-    text: `Welcome to QuickCrave, ${user.name}.\n\nVerify your email address: ${verifyUrl}\n\nThis link expires in 24 hours.`,
-    html: `
-      <div style="font-family:Arial,sans-serif;color:#1e293b">
-        <h2>Verify your QuickCrave account</h2>
-        <p>Welcome, ${user.name}. Confirm your email address to activate your account.</p>
-        <p><a href="${verifyUrl}" style="display:inline-block;padding:12px 18px;background:#14532d;color:#fff;text-decoration:none;border-radius:8px">Verify email</a></p>
-        <p>This link expires in 24 hours.</p>
-      </div>
-    `,
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: [user.email],
+      subject: 'Verify your QuickCrave account',
+      text: `Welcome to QuickCrave, ${user.name}.\n\nVerify your email address: ${verifyUrl}\n\nThis link expires in 24 hours.`,
+      html: `
+        <div style="font-family:Arial,sans-serif;color:#1e293b">
+          <h2>Verify your QuickCrave account</h2>
+          <p>Welcome, ${escapedName}. Confirm your email address to activate your account.</p>
+          <p><a href="${verifyUrl}" style="display:inline-block;padding:12px 18px;background:#14532d;color:#fff;text-decoration:none;border-radius:8px">Verify email</a></p>
+          <p>This link expires in 24 hours.</p>
+        </div>
+      `,
+    }),
   });
+  const responseText = await response.text();
+  let responseBody = {};
+  try {
+    responseBody = responseText ? JSON.parse(responseText) : {};
+  } catch {
+    responseBody = {};
+  }
+  if (!response.ok) {
+    const error = new Error(
+      responseBody.message || `Resend email request failed with status ${response.status}`
+    );
+    error.status = response.status;
+    throw error;
+  }
 }
 
 async function sendVerificationLink(req, user, db) {
@@ -127,13 +129,11 @@ async function sendVerificationLink(req, user, db) {
     user.emailVerificationExpiresAt = previousExpiry;
     await saveDb(db);
     console.error('[QuickCrave email delivery failed]', {
-      code: error?.code,
-      responseCode: error?.responseCode,
-      command: error?.command,
+      status: error?.status,
     });
     return {
       sent: false,
-      error: error instanceof Error ? error.message : 'Email delivery failed. Check the SMTP configuration.',
+      error: error instanceof Error ? error.message : 'Email delivery failed. Check the Resend configuration.',
     };
   }
 }
