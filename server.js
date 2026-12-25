@@ -60,19 +60,25 @@ function appBaseUrl(req) {
 }
 
 function createEmailTransport() {
-  if (process.env.SMTP_SERVICE) {
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      throw new Error('Gmail SMTP needs SMTP_USER and SMTP_PASS. Set SMTP_PASS to the Google App Password in .env, then restart the server.');
+  const smtpUser = String(process.env.SMTP_USER || '').trim();
+  const smtpPass = String(process.env.SMTP_PASS || '').trim();
+  const smtpService =
+    String(process.env.SMTP_SERVICE || '').trim() ||
+    (/@gmail\.com$/i.test(smtpUser) ? 'gmail' : '');
+
+  if (smtpService) {
+    if (!smtpUser || !smtpPass) {
+      throw new Error('Gmail email delivery needs SMTP_USER and SMTP_PASS. Set SMTP_PASS to the Google App Password in .env, then restart the server.');
     }
     return nodemailer.createTransport({
-      service: process.env.SMTP_SERVICE,
+      service: smtpService,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: smtpUser,
+        pass: smtpPass,
       },
     });
   }
-  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+  if (!process.env.SMTP_HOST || !smtpUser || !smtpPass) {
     throw new Error('Email SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS in .env, then restart the server.');
   }
   return nodemailer.createTransport({
@@ -80,8 +86,8 @@ function createEmailTransport() {
     port: Number(process.env.SMTP_PORT || 587),
     secure: String(process.env.SMTP_SECURE || 'false') === 'true',
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+      user: smtpUser,
+      pass: smtpPass,
     },
   });
 }
