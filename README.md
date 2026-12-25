@@ -44,9 +44,9 @@ cp .env.example .env
 
 ### Gmail / Google Workspace Email Verification Setup
 
-For Inbox delivery with `misssssuares09@gmail.com`:
+For Gmail delivery:
 
-1. Use the `misssssuares09@gmail.com` Gmail account or verify that address as a send-as alias in Gmail.
+1. Use a Gmail account or verify the sender address as a send-as alias in Gmail.
 2. Enable two-step verification for the account.
 3. Create a Gmail app password.
 4. Set these values in `.env`:
@@ -54,9 +54,9 @@ For Inbox delivery with `misssssuares09@gmail.com`:
 ```env
 APP_URL="http://localhost:3000"
 SMTP_SERVICE="gmail"
-SMTP_USER="misssssuares09@gmail.com"
-SMTP_PASS="<your Google app password>"
-EMAIL_FROM="QuickCrave <misssssuares09@gmail.com>"
+SMTP_USER="your-gmail-address@gmail.com"
+SMTP_PASS="your-google-app-password"
+EMAIL_FROM="QuickCrave <your-gmail-address@gmail.com>"
 ```
 
 5. Restart the server with `npm start`.

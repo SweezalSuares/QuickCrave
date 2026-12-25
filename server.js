@@ -111,6 +111,33 @@ async function sendVerificationEmail(req, user, token) {
   });
 }
 
+async function sendVerificationLink(req, user, db) {
+  const token = crypto.randomBytes(32).toString('hex');
+  const previousTokenHash = user.emailVerificationTokenHash;
+  const previousExpiry = user.emailVerificationExpiresAt;
+  user.emailVerificationTokenHash = crypto.createHash('sha256').update(token).digest('hex');
+  user.emailVerificationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  await saveDb(db);
+
+  try {
+    await sendVerificationEmail(req, user, token);
+    return { sent: true };
+  } catch (error) {
+    user.emailVerificationTokenHash = previousTokenHash;
+    user.emailVerificationExpiresAt = previousExpiry;
+    await saveDb(db);
+    console.error('[QuickCrave email delivery failed]', {
+      code: error?.code,
+      responseCode: error?.responseCode,
+      command: error?.command,
+    });
+    return {
+      sent: false,
+      error: error instanceof Error ? error.message : 'Email delivery failed. Check the SMTP configuration.',
+    };
+  }
+}
+
 function requireAuth(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
@@ -218,16 +245,31 @@ async function startServer() {
 
     const db = await getDb();
     const normEmail = String(email).trim().toLowerCase();
-    if (db.users.some(u => u.email.toLowerCase() === normEmail)) {
-      res.status(409).json({ error: 'An account with this email already exists' });
+    const existingUser = db.users.find(u => u.email.toLowerCase() === normEmail);
+    if (existingUser) {
+      if (existingUser.emailVerified !== false) {
+        res.status(409).json({ error: 'An account with this email already exists' });
+        return;
+      }
+
+      const delivery = await sendVerificationLink(req, existingUser, db);
+      if (!delivery.sent) {
+        res.status(503).json({
+          emailVerificationRequired: true,
+          error: delivery.error,
+        });
+        return;
+      }
+      res.json({
+        emailVerificationRequired: true,
+        message: 'This account is already registered but not verified. A new verification link has been sent to your email.',
+      });
       return;
     }
 
     const passwordHash = bcrypt.hashSync(String(password), 10);
 
     const userRole = role === 'faculty' ? 'faculty' : 'student';
-    const verificationToken = crypto.randomBytes(32).toString('hex');
-    const verificationTokenHash = crypto.createHash('sha256').update(verificationToken).digest('hex');
     const newUser = {
       id: `${userRole === 'faculty' ? 'fac' : 'stu'}-${Date.now()}`,
       name: String(name).trim(),
@@ -244,30 +286,23 @@ async function startServer() {
       totalOrders: 0,
       active: true,
       emailVerified: false,
-      emailVerificationTokenHash: verificationTokenHash,
-      emailVerificationExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
       createdAt: new Date().toISOString(),
     };
 
     db.users.push(newUser);
     await saveDb(db);
     broadcastCampusSync();
-    try {
-      await sendVerificationEmail(req, newUser, verificationToken);
+    const delivery = await sendVerificationLink(req, newUser, db);
+    if (delivery.sent) {
       res.status(201).json({
         emailVerificationRequired: true,
         message: 'Verification email sent. Check your inbox and verify your email before signing in.',
       });
-    } catch (error) {
-      console.error('[QuickCrave email delivery failed]', {
-        code: error?.code,
-        responseCode: error?.responseCode,
-        command: error?.command,
-      });
-      res.status(201).json({
+    } else {
+      res.status(503).json({
         emailVerificationRequired: true,
         emailDeliveryPending: true,
-        error: error instanceof Error ? error.message : 'Email delivery failed. Check the SMTP configuration.',
+        error: delivery.error,
         message: 'Account created but not verified. Configure email delivery, then request a new verification link.',
       });
     }
@@ -311,26 +346,12 @@ async function startServer() {
       res.status(404).json({ error: 'Unverified account not found' });
       return;
     }
-    const verificationToken = crypto.randomBytes(32).toString('hex');
-    const previousTokenHash = user.emailVerificationTokenHash;
-    const previousExpiry = user.emailVerificationExpiresAt;
-    user.emailVerificationTokenHash = crypto.createHash('sha256').update(verificationToken).digest('hex');
-    user.emailVerificationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-    await saveDb(db);
-    try {
-      await sendVerificationEmail(req, user, verificationToken);
+    const delivery = await sendVerificationLink(req, user, db);
+    if (delivery.sent) {
       res.json({ message: 'A new verification email has been sent.' });
-    } catch (error) {
-      user.emailVerificationTokenHash = previousTokenHash;
-      user.emailVerificationExpiresAt = previousExpiry;
-      await saveDb(db);
-      console.error('[QuickCrave email delivery failed]', {
-        code: error?.code,
-        responseCode: error?.responseCode,
-        command: error?.command,
-      });
+    } else {
       res.status(503).json({
-        error: error instanceof Error ? error.message : 'Email delivery failed. Check the SMTP configuration.',
+        error: delivery.error,
         emailVerificationRequired: true,
       });
     }

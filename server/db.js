@@ -231,9 +231,14 @@ async function seedIfEmpty() {
   const seed = buildSeedPayload();
   const snapshot = readSnapshot();
 
-  // Demo accounts are not part of the production account model. Keep one
-  // bootstrapped campus admin and remove all student, faculty, and vendor users.
-  await UserModel.deleteMany({ role: { $ne: 'admin' } });
+  // Remove only the original demo identities; registered users and vendor
+  // accounts must survive server restarts.
+  await UserModel.deleteMany({
+    $or: [
+      { id: { $in: ['stu-1', 'stu-2', 'stu-3', 'fac-1'] } },
+      { email: { $in: ['aarav@campus.edu', 'diya@campus.edu', 'rohan@campus.edu', 'meera.faculty@campus.edu'] } },
+    ],
+  });
   const existingAdmin = await UserModel.findOne({ role: 'admin' }).lean();
   if (!existingAdmin) {
     await UserModel.create(seed.users[0]);
